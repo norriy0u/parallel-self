@@ -276,23 +276,45 @@ if (document.getElementById('parallel-page')) {
             const jsonMatch = text.match(/\{[\s\S]*\}/);
             try {
                 data = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+                if (!data || typeof data !== 'object' || (!data.parallelName && !data.career)) {
+                    throw new Error("Invalid JSON structure");
+                }
             } catch (e) {
-                // Fallback
+                console.warn("JSON parse failed, trying regex fallback");
                 data = {
-                    parallelName: "Aethel",
-                    tagline: "Wandering the silicon desert.",
-                    career: "Data Archaeologist: unearthing deleted memories from old hard drives.",
-                    city: "Neo-Reykjavik",
+                    parallelName: (text.match(/["']?parallelName["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "Aethel"])[1],
+                    tagline: (text.match(/["']?tagline["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "Wandering the silicon desert."])[1],
+                    career: (text.match(/["']?career["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "Data Archaeologist: unearthing deleted memories."])[1],
+                    city: (text.match(/["']?city["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "Neo-Reykjavik"])[1],
                     quirks: ["Drinks hot water", "Talks to servers", "Never blinks"],
-                    morningRoutine: "Wakes up before the simulated sun. Brews synthetic coffee. Stares into the void.",
-                    biggestSecret: "They know this is a simulation.",
-                    favoritePhrase: "File not found.",
-                    divergencePoint: "That one Tuesday in 2014 when you turned left instead of right.",
-                    convergence: "You both still hate Mondays."
+                    morningRoutine: (text.match(/["']?morningRoutine["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "Wakes up before the simulated sun. Brews synthetic coffee."])[1],
+                    biggestSecret: (text.match(/["']?biggestSecret["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "They know this is a simulation."])[1],
+                    favoritePhrase: (text.match(/["']?favoritePhrase["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "File not found."])[1],
+                    divergencePoint: (text.match(/["']?divergencePoint["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "That one Tuesday in 2014 when you turned left instead of right."])[1],
+                    convergence: (text.match(/["']?convergence["']?\s*:\s*["']([\s\S]*?)["']\s*(?:,|})/i) || [null, "You both still hate Mondays."])[1]
                 };
             }
 
-            renderData(data);
+            // Normalize array
+            if (typeof data.quirks === 'string') {
+                try { data.quirks = JSON.parse(data.quirks); } 
+                catch(e) { data.quirks = data.quirks.replace(/[\[\]"']/g, '').split(',').map(s=>s.trim()); }
+            }
+
+            const normData = {
+                parallelName: data.parallelName || "Aethel",
+                tagline: data.tagline || "Wandering the silicon desert.",
+                career: data.career || "Data Archaeologist: unearthing deleted memories from old hard drives.",
+                city: data.city || "Neo-Reykjavik",
+                quirks: Array.isArray(data.quirks) && data.quirks.length >= 1 ? data.quirks : ["Drinks hot water", "Talks to servers", "Never blinks"],
+                morningRoutine: data.morningRoutine || "Wakes up before the simulated sun. Brews synthetic coffee. Stares into the void.",
+                biggestSecret: data.biggestSecret || "They know this is a simulation.",
+                favoritePhrase: data.favoritePhrase || "File not found.",
+                divergencePoint: data.divergencePoint || "That one Tuesday in 2014 when you turned left instead of right.",
+                convergence: data.convergence || "You both still hate Mondays."
+            };
+
+            renderData(normData);
 
         } catch (err) {
             console.error(err);
