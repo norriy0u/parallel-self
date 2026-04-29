@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallel Self | Your Alternate Reality</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body id="parallel-page">
+    <div class="bg-dots"></div>
+    <button id="btn-mute" class="btn-mute">🔊</button>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="portal-circle expanded"></div>
+        <div class="typewriter-text">SCANNING PARALLEL DIMENSIONS...</div>
+    </div>
+
+    <div id="content-screen" class="hidden">
+        <!-- Section 1: The Split -->
+        <section class="split-section">
+            <div class="split-col reality-you">
+                <div class="badge">YOU</div>
+                <p class="dim-text">The path you walked.</p>
+            </div>
+            <div class="split-divider">
+                <svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10,0 L0,20 L20,40 L5,60 L15,80 L10,100" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+            </div>
+            <div class="split-col parallel-them">
+                <h1 id="p-name" class="glitch-text glow-green" data-text=""></h1>
+                <p id="p-tagline" class="italic-serif"></p>
+            </div>
+        </section>
+
+        <div class="divergence-banner">
+            <span class="label">THE DIVERGENCE POINT:</span>
+            <p id="p-divergence" class="glitch-text-subtle"></p>
+        </div>
+
+        <!-- Section 2: Their World -->
+        <section class="world-section glass-card green-tint">
+            <div class="info-row">
+                <div class="info-box">
+                    <span class="icon">💼</span>
+                    <h3 id="p-career-title"></h3>
+                    <p id="p-career-desc"></p>
+                </div>
+                <div class="info-box">
+                    <span class="icon">📍</span>
+                    <h3 id="p-city"></h3>
+                </div>
+            </div>
+            <div class="quirks-container">
+                <span class="badge quirk" id="q1"></span>
+                <span class="badge quirk" id="q2"></span>
+                <span class="badge quirk" id="q3"></span>
+            </div>
+        </section>
+
+        <!-- Section 3: A Day in their life -->
+        <section class="day-section">
+            <h2>A Day In Their Life</h2>
+            <div class="typewriter-container">
+                <p id="p-morning"></p>
+            </div>
+            
+            <div class="secret-box">
+                <div class="blurred-content" id="p-secret"></div>
+                <button id="btn-reveal" class="btn-primary">Reveal Their Secret</button>
+            </div>
+        </section>
+
+        <!-- Section 4: Convergence -->
+        <section class="convergence-section">
+            <div class="avatars">
+                <div class="avatar indigo">YOU</div>
+                <div class="avatar green">PARALLEL</div>
+            </div>
+            <p class="convergence-label">But in every universe...</p>
+            <h2 id="p-convergence" class="italic-serif"></h2>
+            
+            <div class="speech-bubble">
+                <p id="p-phrase"></p>
+            </div>
+        </section>
+
+        <section class="download-section">
+            <div id="download-card" class="download-card">
+                <div class="dl-split">
+                    <div class="dl-left">YOU</div>
+                    <div class="dl-right"><span id="dl-name"></span></div>
+                </div>
+                <p id="dl-tagline"></p>
+                <p class="dl-div">Diverged at: <span id="dl-div-text"></span></p>
+                <div class="dl-footer">parallelself.app</div>
+            </div>
+            <button id="btn-download" class="btn-primary">Download Dimensional ID</button>
+            <button onclick="window.location.href='index.html'" class="btn-secondary">Enter Portal Again</button>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

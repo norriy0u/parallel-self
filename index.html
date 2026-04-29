@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallel Self | The Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body id="quiz-page">
+    <div id="scanline"></div>
+    <div class="bg-dots"></div>
+
+    <button id="btn-mute" class="btn-mute">🔊</button>
+
+    <header class="portal-header">
+        <div class="portal-circle">
+            <div class="glitch-emoji">?</div>
+        </div>
+        <h1 class="glitch-text" data-text="PARALLEL SELF">PARALLEL SELF</h1>
+        <p class="subtitle">Meet the you that made different choices.</p>
+    </header>
+
+    <main class="quiz-container">
+        <div class="progress-bar" id="progress-bar">
+            <!-- dots injected via js -->
+        </div>
+        <div id="quiz-card" class="glass-card">
+            <h2 id="question-text"></h2>
+            <div id="options-container" class="options-grid"></div>
+            <button id="btn-next" class="btn-primary" disabled>Next →</button>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
